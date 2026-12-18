@@ -4,33 +4,38 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>期末黑客松 · 汪鑫的 HTML Log</title>
-  <link rel="stylesheet" href="assets/style.css">
-  <script defer src="assets/site.js"></script>
+  <meta name="theme-color" content="#0d0f12">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css?v=studio1">
+  <script defer src="assets/site.js?v=studio1"></script>
 </head>
 <body data-page="final">
   <div data-site-header></div>
   <main class="container fieldbook" id="main">
-    <p class="eyebrow">08 / Hackathon · 2026.12.19 — 20</p>
+    <section class="page-hero field-hero">
+      <p class="eyebrow"><i></i>08 &nbsp;/&nbsp; HACKATHON</p>
     <h1>期末黑客松</h1>
-    <p class="lead">汪鑫 · 项目准备中</p>
-    <p>这次我想把每一次改动的原因也留下来。现场先拍下出问题的原型，记下当时的判断，再用同样的条件测试修改后的效果。</p>
-    <a class="button button--accent" href="#notes">打开现场记录本 ↓</a>
+    <div class="page-hero__meta"><span>2026.12.19 — 12.20</span><span>汪鑫</span><span>项目准备中</span></div>
+    <p class="lead">这次我想把每一次改动的原因也留下来。现场先拍下出问题的原型，记下当时的判断，再用同样的条件测试修改后的效果。</p>
+    <a class="button primary" href="#notes">打开现场记录本 &nbsp; ↓</a>
+    </section>
     <section class="schedule" aria-label="两天的制作计划">
+      <h2>制作日程</h2>
       <article><time datetime="2026-12-19T09:50">12.19 / 09:50</time><div>
-        <h2>展示小智，确定新选题</h2>
+        <h3>展示小智，确定新选题</h3>
         <p>中期展示后拍摄带时间、地点的团队合照。和队友确定使用场景、分工与硬件清单，画出第一版草图，完成设计卡。</p>
       </div></article>
       <article><time datetime="2026-12-19T13:00">12.19 / 13:00</time><div>
-        <h2>从单独测试到整机联调</h2>
+        <h3>从单独测试到整机联调</h3>
         <p>分别测试传感器和执行器，记录接线与结构尺寸。晚上合并软硬件，21:30 前跑通核心功能，保存失败版本和修复记录。</p>
       </div></article>
       <article><time datetime="2026-12-20T09:50">12.20 / 09:50</time><div>
-        <h2>装配、复测与交付</h2>
+        <h3>装配、复测与交付</h3>
         <p>固定结构、整理线路，复测关键功能。12:00 前完成封箱和个人日志提交。13:30 开始路演，补拍带时间、地点的期末团队合照。</p>
       </div></article>
     </section>
     <details id="notes">
-      <summary>现场记录本 · 本机草稿</summary>
+      <summary>现场记录本 <small>本机草稿</small></summary>
       <p>仅保存在当前设备的这个浏览器里。请定时导出备份，清除网站数据会丢失草稿。照片请另外保存。导出后还需把内容和照片更新到仓库，老师才能看到。</p>
       <form autocomplete="off">
         <label>项目简介<textarea name="profile" rows="3" placeholder="名称、成员、为谁解决什么问题"></textarea></label>
@@ -41,8 +46,10 @@
         <label>周日早晨 · 迭代<textarea name="test" rows="3" placeholder="最终调整、测试结果、演示视频"></textarea></label>
         <label>硬件与代码<textarea name="code" rows="3" placeholder="硬件型号、引脚、核心代码或仓库链接"></textarea></label>
         <label>个人反思与团队协作<textarea name="review" rows="3" placeholder="做了哪些取舍？下次会怎么改？路演后补期末合照，回收后补拆解记录。"></textarea></label>
-        <output role="status"></output>
-        <button type="button" class="button button--accent">导出草稿 (.md)</button>
+        <div class="save-row">
+          <output role="status"></output>
+        <button type="button" class="button primary">导出草稿 (.md)</button>
+        </div>
       </form>
     </details>
     <nav class="course-pagination"><a href="project.html">← 中期项目</a><a href="index.html#course-index">课程目录 →</a></nav>
@@ -74,6 +81,7 @@
         notifySaved();
       };
     }
+    if (fields.some(field => field.value)) notifySaved();
     notebook.querySelector('button').onclick = () => {
       const content = fields.map(el => '## ' + el.parentNode.firstChild.textContent + '\n\n' + el.value).join('\n\n');
       const link = document.createElement('a');
