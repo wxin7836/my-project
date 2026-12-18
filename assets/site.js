@@ -15,7 +15,10 @@
   const up = icon("M12 20V4m-7 7 7-7 7 7");
   const close = icon("M5 5l14 14M19 5 5 19");
   const github = '<svg class="icon gh" fill="currentColor" stroke="none" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1a11.2 11.2 0 0 0-3.54 21.82c.56.1.77-.24.77-.54v-2.09c-3.13.68-3.79-1.32-3.79-1.32-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.07-.68.07-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.73 2.63 1.23 3.27.94.1-.73.39-1.23.71-1.52-2.5-.28-5.12-1.25-5.12-5.54 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15a10.76 10.76 0 0 1 5.62 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.3-2.63 5.25-5.13 5.53.4.35.76 1.04.76 2.09v3.07c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 1Z"/></svg>';
-  const brand = '<img width="36" height="36" src="assets/icons/favicon.svg" alt=""><strong>汪鑫</strong><span>造物日志</span>';
+  const displayLink = window.self === window.top
+    ? `<a class="booth-link" href="showcase.html" aria-label="展台模式，扫码阅读" title="展台模式 · 扫码阅读">${icon("M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h2v2h-2zM20 14v3m-6 3h3m3-1v2")}</a>`
+    : "";
+  const brand = '<img width="36" height="36" src="assets/icons/favicon.svg?v=2" alt=""><strong>汪鑫</strong><span>造物日志</span>';
 
   document.querySelector("[data-site-header]").outerHTML = `
     <a class="skip-link" href="#main">跳到正文</a>
@@ -26,6 +29,7 @@
           ${navItems.map(([key, label, href]) => `<a data-nav="${key}" href="${href}" ${key === page ? 'aria-current="page"' : ''}>${label}</a>`).join("")}
         </nav>
         <div class="tools">
+          ${displayLink}
           <button type="button" class="theme" aria-label="切换配色"></button>
           <a class="github-link" href="${repo}" target="_blank" rel="noopener noreferrer" aria-label="打开 GitHub 仓库">${github}<span>GitHub</span>${out}</a>
           <button type="button" class="menu-toggle" aria-label="打开导航" aria-expanded="false" aria-controls="site-navigation">

@@ -72,13 +72,15 @@ strong {color:var(--ink)}
 .site-nav a {position:relative;font-size:15px;font-weight:550;white-space:nowrap;color:var(--copy)}
 .site-nav a[aria-current],.site-nav a:hover {color:var(--accent)}
 .site-nav a[aria-current]::after {content:"";position:absolute;bottom:-1px;left:50%;width:26px;height:3px;background:var(--yellow);transform:translateX(-50%)}
-.tools {justify-self:end;gap:15px}
+.tools {justify-self:end;gap:9px}
+.booth-link {display:flex;align-items:center}
+.booth-link .icon {width:21px;height:21px}
 .github-link {border:1px solid var(--edge);font-size:14px;font-weight:600;border-radius:8px;padding:8px 13px;gap:9px}
 .github-link .icon:last-child {width:15px;color:var(--sub)}
 .github-link:hover {color:var(--ink);background:var(--raised)}
-.theme,.menu-toggle {width:40px;height:40px;justify-content:center;color:var(--copy);border-radius:8px}
+.theme,.booth-link,.menu-toggle {width:40px;height:40px;justify-content:center;color:var(--copy);border-radius:8px}
 .theme .icon {width:21px;height:21px}
-.theme:hover,.menu-toggle:hover {background:var(--raised);color:var(--accent)}
+.theme:hover,.booth-link:hover,.menu-toggle:hover {background:var(--raised);color:var(--accent)}
 .menu-toggle,.menu-toggle[aria-expanded=true] .icon:first-child,.menu-toggle[aria-expanded=false] .icon:last-child {display:none}
 
 /* 03. Desktop robot */
@@ -95,7 +97,7 @@ strong {color:var(--ink)}
 .intro .eyebrow {font-size:13px;color:var(--copy);letter-spacing:.115em}
 .intro h1 {
   margin:28px 0 25px -.045em;font-size:clamp(78px,7.75vw,112px);line-height:1.075;font-weight:900;
-  letter-spacing:-.055em;-webkit-text-stroke:.023em currentColor
+  letter-spacing:-.008em;-webkit-text-stroke:.017em currentColor
 }
 .intro em {font-style:normal;color:var(--yellow)}
 .day .intro em {color:#a46000}
@@ -393,6 +395,7 @@ code {font-family:var(--mono)}
   .brand strong {font-size:18px}
   .brand span {font-size:14px;gap:9px}
   .tools {gap:3px}
+  .booth-link {display:none}
   .github-link {border:0;min-width:40px;min-height:40px}
   .github-link span {display:none}
   .hero:before {background-size:34px 34px;mask-image:radial-gradient(ellipse 86% 48% at 52% 62%,#000,transparent);-webkit-mask-image:radial-gradient(ellipse 86% 48% at 52% 62%,#000,transparent)}
@@ -400,7 +403,7 @@ code {font-family:var(--mono)}
   .intro {display:contents}
   .intro h1,.intro .lead,.intro .eyebrow,.intro .actions {position:relative;z-index:1}
   .intro .eyebrow {gap:10px;letter-spacing:.1em}
-  .intro h1 {font-size:clamp(40px,11.75vw,74px);margin:16px 0;letter-spacing:-.06em;white-space:nowrap}
+  .intro h1 {font-size:clamp(40px,11.75vw,74px);margin:16px 0;letter-spacing:-.018em;white-space:nowrap}
   .intro br {display:none}
   .intro .lead {font-size:15px;text-align:center;max-width:28em;line-height:1.8;text-wrap:balance}
   .intro .actions {order:3;width:100%;max-width:430px;margin-top:25px;gap:12px}
@@ -504,4 +507,32 @@ code {font-family:var(--mono)}
   th,td {padding:7px}
   .figure,.info-card,.callout,.schedule article,tr {break-inside:avoid}
   .intro em {color:#644400}
+}
+
+/* 10. Stand-alone presentation for the maker fair */
+body[data-page=booth] {
+  background:radial-gradient(ellipse at 75% 42%,#f6be2920,transparent 49%),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px) center/48px 48px,
+    linear-gradient(var(--grid) 1px,transparent 1px) center/48px 48px,var(--bg);
+}
+.booth {width:min(1100px,90%);min-height:100vh;min-height:100svh;margin:auto;display:flex;align-items:center;justify-content:space-around;gap:36px;padding:32px 0}
+.poster h1 {font-size:clamp(36px,4.2vw,60px);margin:22px 0 12px}
+.poster h1 span {color:var(--yellow)}
+.poster p:not(.eyebrow) {font-size:clamp(15px,1.4vw,20px);color:var(--copy)}
+.poster-qr {display:block;width:min(36vw,38vh,360px);margin:34px 0;box-shadow:0 20px 50px #0003}
+.poster-qr img {border-radius:12px;width:100%;image-rendering:pixelated}
+.poster .back {min-height:40px;width:fit-content}
+.demo-frame {padding:9px;border:1px solid var(--edge);border-radius:36px;background:#1d2024;box-shadow:inset 0 0 0 3px #101010,0 30px 80px #0007}
+.demo-frame iframe {display:block;width:390px;max-width:100%;height:min(86vh,802px);height:min(86dvh,802px);border:0;border-radius:27px;background:var(--bg)}
+@media(max-width:880px),print {
+  .demo-frame {display:none}
+  .poster {text-align:center}
+  .poster .eyebrow {justify-content:center}
+  .poster .back,.poster-qr {margin-inline:auto}
+  .poster-qr {width:min(65vw,330px)}
+}
+@media print {
+  body[data-page=booth] {background:white}
+  .poster h1 span {color:#111}
+  .poster .back {display:none}
 }

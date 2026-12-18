@@ -1,4 +1,9 @@
 (() => {
+  if (window.self !== window.top) {
+    const link = document.querySelector(".hack-promo .go");
+    link.href = "final.html";
+    link.firstChild.nodeValue = "查看制作日程 ";
+  }
   const viewer = document.querySelector(".viewer");
   const panel = viewer.querySelector(".stage");
   const switches = [...viewer.querySelectorAll("[data-view]")];
