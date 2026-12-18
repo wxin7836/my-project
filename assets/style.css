@@ -1605,3 +1605,32 @@ tr:last-child td {
     color: inherit;
   }
 }
+
+/* Portfolio and field notebook */
+.hero h1 {max-width:none;font-size:clamp(35px,5.25vw,64px);line-height:1.28}
+.hero {min-height:0;padding-block:clamp(40px,6vw,78px)}
+.hero .hero-photo {aspect-ratio:auto;transform:none}
+.hero .hero-photo img {height:auto}
+.hero .hero-photo figcaption {position:static;border-radius:0;padding:14px 18px}
+.button--accent {background:var(--accent-dark);border-color:var(--accent-dark)}
+:focus-visible {outline:3px solid var(--teal);outline-offset:4px}
+.fieldbook {max-width:920px;padding-block:clamp(36px,6vw,76px)}
+.fieldbook h1 {max-width:none;font-size:clamp(36px,6vw,68px)}
+.fieldbook h2 {font-size:clamp(23px,3vw,32px);margin-bottom:12px}
+.fieldbook p {max-width:42em}
+.fieldbook .schedule {margin:36px 0;padding:26px clamp(18px,4vw,44px);background:var(--ink);color:var(--card);border-radius:20px}
+.schedule article {display:grid;grid-template-columns:145px 1fr;gap:12px;padding:24px 0}
+.schedule article+article {border-top:1px solid #ffffff40}
+.schedule time {font:bold 15px/1.6 monospace;color:#ffcb85}
+.schedule p {margin:0;color:#d0e3dd}
+.schedule h2 {color:white}
+.fieldbook summary {cursor:pointer;font-size:21px;font-weight:bold;padding:18px 0}
+.fieldbook label {display:block;font-weight:bold;margin-top:20px}
+.fieldbook textarea {display:block;width:100%;font-weight:400;font-family:inherit;font-size:16px;line-height:1.65;margin-top:8px;padding:14px;background:var(--card);color:var(--ink);border:1px solid var(--line-strong);border-radius:10px;resize:vertical}
+.fieldbook output {display:block;margin:12px 0;color:var(--teal-dark)}
+.fieldbook button {cursor:pointer}
+@media(max-width:600px){
+  .schedule article {grid-template-columns:1fr}
+  .hero h1 {font-size:clamp(32px,9.4vw,46px)}
+  .hero-actions {gap:8px}
+}

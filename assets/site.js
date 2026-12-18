@@ -6,6 +6,7 @@
     { key: "home", label: "总览", href: "index.html" },
     { key: "courses", label: "课程日志", href: "index.html#course-index" },
     { key: "project", label: "中期项目", href: "project.html" },
+    { key: "final", label: "期末黑客松", href: "final.html" },
     { key: "profile", label: "关于我", href: "profile.html" },
   ];
 
@@ -36,7 +37,7 @@
                     }>${item.label}</a>`
                 )
                 .join("")}
-              <a class="github-link" href="https://github.com/wxin7836" target="_blank" rel="noreferrer">
+              <a class="github-link" href="https://github.com/wxin7836/my-project" target="_blank" rel="noreferrer">
                 GitHub <span aria-hidden="true">↗</span>
               </a>
             </nav>
@@ -60,6 +61,7 @@
               <ul>
                 <li><a href="index.html#course-index">七次课程</a></li>
                 <li><a href="project.html">中期创客项目</a></li>
+                <li><a href="final.html">期末黑客松</a></li>
                 <li><a href="profile.html">个人简介</a></li>
               </ul>
             </div>
@@ -74,7 +76,7 @@
           </div>
           <div class="footer-bottom">
             <span>© <span data-current-year></span> WANG XIN · HTML LOG</span>
-            <span>LAST UPDATED · 2026.12.09</span>
+            <span>LAST UPDATED · 2026.12.18</span>
           </div>
         </div>
       </footer>`;
