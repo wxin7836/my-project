@@ -23,6 +23,16 @@
 .day-gallery img{width:100%;height:300px;object-fit:contain;background:var(--bg)}
 .day-gallery figcaption{padding:14px;font-size:14px;color:var(--copy)}
 @media(max-width:620px){.day-gallery{grid-template-columns:1fr}.day-gallery img{height:auto;max-height:520px}}
+.daylog{scroll-margin-top:76px}
+.daylog .thought{border-left:2px solid var(--accent);padding:4px 0 4px 18px;margin:20px 0;color:var(--ink)}
+.thought b{display:block;font-size:14px;color:var(--sub)}
+.dayphoto{margin:24px 0 0;min-width:0}
+.dayphoto img{display:block;width:100%;height:auto}
+.dayphoto figcaption{margin:10px 0 0;color:var(--copy);font-size:14px;line-height:1.7}
+.wire-step{display:grid;grid-template-columns:32% 1fr;gap:clamp(20px,4vw,48px);align-items:center;margin:36px 0}
+.wire-step h3,.wire-step .dayphoto{margin-top:0}
+.field-hero .button{margin:4px 4px 4px 0}
+@media(max-width:680px){.wire-step{display:flex;flex-direction:column-reverse}.wire-step .dayphoto{width:min(100%,320px)}}
 </style></head>
 <body data-page="final">
   <div data-site-header></div>
@@ -30,25 +40,67 @@
     <section class="page-hero field-hero">
       <p class="eyebrow"><i></i>08 &nbsp;/&nbsp; HACKATHON</p>
     <h1>期末黑客松</h1>
-    <div class="page-hero__meta"><span>2026.12.19 — 12.20</span><span>汪鑫</span><span>第一天制作与联调中</span></div>
-    <p class="lead">这次我想把每一次改动的原因也留下来。现场先拍下出问题的原型，记下当时的判断，再用同样的条件测试修改后的效果。</p>
-    <a class="button primary" href="#day-one">阅读第一天日志 &nbsp; ↓</a>
+    <div class="page-hero__meta"><span>2026.12.19 — 12.20</span><span>汪鑫</span><span>简化原型完成</span></div>
+    <p class="lead">一朵想用花瓣开合提醒大家轻声说话的机械花，最后做成了什么样？这是我们从第一张模型图到最后一张实物照的两天记录。</p>
+    <a class="button primary" href="#day-two">第二天 · 成品与复盘 ↓</a>
+    <a class="button" href="#day-one">第一天 · 设计与调试</a>
     <a class="button" href="#notes">本机草稿</a>
     </section>
+
+<section id="day-two" class="daylog" aria-labelledby="day-two-title">
+<p class="eyebrow">2026.12.20 · 第二天 / 成品与复盘</p>
+<h2 id="day-two-title">静界 QuietBloom · 最后，花没开</h2>
+<p>昨天 14:51，我在电脑上看着六片花瓣围成了一圈。今天 11:34，镜头里只剩下一块紫色的板子、两排灯和一把没藏好的线。把这两张照片放在一起看，心里确实有点落差。</p>
+<figure class="dayphoto">
+<button type="button" class="image-button" data-caption="12 月 20 日 11:34 · 静界最终原型"><img src="assets/images/final-day2/assembly.svg" width="2048" height="1152" alt="紫色打印底板两侧装着两条 RGB 灯板，中间有麦克风和小屏，右侧的线束接到板外的主控"></button>
+<figcaption>11:34 · 最终原型。胶带、接头和板子外面的主控都留在了这张照片里。</figcaption>
+</figure>
+<h3>上午 · 先决定哪些东西要留下</h3>
+<p>昨天从 9318 跑到 K8，耗材选错，打印又失败了。把剩下的连杆和小方片摊开来看，光是凑齐零件就很费时间。就算都能打印出来，还得把它们一一装好，让舵机带着花瓣一起动。偏偏昨天接好线以后，SG90 一直没转起来。</p>
+<p>我们最后放下了整套花瓣机构，把麦克风、小屏和两条灯板集中到一块打印板上。最初想做的事还在，就是希望自习室里声音太大时，桌上能有个安静的提醒。</p>
+<p class="thought"><b>当时的心情</b>我最舍不得的就是花瓣。昨天建模时一直在想它合起来会是什么样，今天却得先承认，这次看不到它开合了。</p>
+<div class="wire-step">
+<figure class="dayphoto">
+<button type="button" class="image-button" data-caption="11:00 · 核对麦克风模块的接线"><img src="assets/images/final-day2/wiring.svg" width="1152" height="2048" loading="lazy" alt="手里拿着接有多根彩色杜邦线的圆形麦克风模块，下方是留有孔位的紫色打印板"></button>
+<figcaption>11:00 · 麦克风背面的接头和底板上预留的孔位。</figcaption>
+</figure>
+<div>
+<h3>11:00 · 把线一根根对回去</h3>
+<p>把圆形麦克风拿在手里，才发现这一小块板子背面挤了好几个接头。线从孔里穿过去，正面看着清爽了一点，翻过来要顺着颜色找到主控上的另一端，又得把线束拨开。</p>
+<p>这时候最让人头疼的是，昨天已经接过一遍的线，换到底板上以后还要再认一遍。只拍一张正面的照片，回头根本看不出每根线接到了哪里。</p>
+<p class="thought"><b>有点着急</b>越赶时间，越怕自己把相邻的两个插头认反。下次接好一个模块，我就拍一张能看清引脚的近照，顺手把线的另一端标出来。</p>
+</div>
+</div>
+<h3>11:34 · 给这块板子拍张照</h3>
+<p>两条灯板各有八颗灯，沿着底板的两条短边排开。小屏靠近中间，麦克风从一边伸出来。线从侧面绕出去，有几处用黑胶带裹着，ESP32-S2 Mini 还拖在板子外面。拍照的时候，桌上那卷胶带也一起入镜了。</p>
+<p>从上面看，几个模块总算有了各自的位置。可要把它当成一件能放在自习桌上的东西，连拿起来该抓哪里都得考虑。主控还在外面，搬动底板就会牵到这一把线。</p>
+<p class="thought"><b>松了口气，也有点遗憾</b>终于能把我们两天做的东西拍进同一张照片了。我本来很想把旁边的线藏一藏，后来觉得，留下来反而能提醒我下次画底座时，先给主控和走线留地方。</p>
+<h3>收工后 · 舵机为什么没转？</h3>
+<p>昨天拍到了灯板上一颗灯亮起来，但 SG90 没按预期转动。我们一度怀疑是 S2 Mini 同时带灯板和舵机有困难。现在回头看，手里还缺一个关键结果——断开灯板，只接一只空载舵机，它到底能不能动？</p>
+<p>如果再做一次，我会先核对舵机的供电、共地和信号脚，用最简单的程序让它来回摆。等它单独能动，再接入灯板，最后只装一片花瓣。这样哪一步出了问题，就能回到上一步作比较。</p>
+<p class="thought"><b>最不甘心的地方</b>到最后，我能说清楚舵机没动，却说不清它为什么没动。以后除了记下报错和失败的样子，我还想把每次只改了什么、改完有什么变化写在旁边。</p>
+<h3>这两天，我会记住什么</h3>
+<p class="day-status">简化原型已完成。实物保留了麦克风、小屏和两条灯板。花瓣开合未实现，声音变化能否稳定带动灯光和屏幕反馈，还需要验证。</p>
+<p>中午定题的时候，我觉得最难的是把六片花瓣画好。做完以后再看，最想回到的其实是昨天下午刚开始建模的时候。我会先拿一片花瓣、一根连杆和一只舵机，试试它们能不能一起动。哪怕最后只开了一片，我也会很想把那一刻录下来。</p>
+<a class="button" href="#day-one">回看第一天的模型和打印现场 ↓</a>
+</section>
 
 <section id="day-one" class="daylog" aria-labelledby="day-one-title">
 <p class="eyebrow">2026.12.19 · 第一天制作记录</p>
 <h2 id="day-one-title">静界 QuietBloom · 从定题到第一次联调</h2>
-<p class="day-status">进行中 · 主题已确定 / 模型已设计 / 打印方案调整中 / 接线完成 / 舵机故障待排查</p>
+<p class="day-status">第一天收工时 · 主题已确定 / 模型已设计 / 打印方案调整中 / 接线完成 / 舵机故障待排查</p>
 <p>今天中午，我们确定了期末项目的主题——一朵能够感知环境声音的机械花。希望它能放在宿舍、自习室等共享空间里，用花瓣开合和灯光变化提醒大家留意音量。安静时展开，持续嘈杂时收拢，是我们的设计目标，目前还没有完成整机验证。</p>
 <h3>中午 · 确定主题，整理材料</h3>
 <p>我们围绕声音输入、舵机动作和 RGB 灯光确定了基本方案，并整理了电子元器件。原先 BOM 写的是 ESP32-S3，实际领取并使用的是 ESP32-S2 Mini。其余主要模块包括数字麦克风、SG90 舵机、WS2812 灯板、面包板和杜邦线。</p>
+<p class="thought"><b>当时的想法</b>最开始我挺期待的。自习时觉得旁边有点吵，直接开口提醒又怕尴尬。要是桌上的花能慢慢合起来，大家会不会自己注意到呢？</p>
 <h3>下午 · 先建模，再寻找打印机</h3>
 <p>下午首先进行了模型设计，尝试把花瓣、传动结构和底座组合起来。14:48 和 14:51 的照片记录了我们在电脑中检查结构的过程。做模型时需要同时考虑花瓣怎么动、舵机装在哪里，以及零件能否在剩余时间内打印并组装。</p>
 <p>随后准备去 9318 打印，但教室的打印机已经排满，我们转到 K8 寻找打印机会。打印过程中，由于耗材选择不合适，出现了打印失败。原方案的零件又比较多，继续照原计划制作会给打印和装配带来很大压力，因此我们临时调整方案，减少复杂结构，把优先级放到核心动作上。调整后的结构仍在推进，尚未完成装配验证。</p>
+<p class="thought"><b>当时的想法</b>换到 K8 的时候，我还觉得找到机器就好办了。等到打印失败，再看那一整盘小零件，才开始担心今天连装起来的时间都不够。</p>
 <h3>傍晚 · 接线完成，舵机成为当前卡点</h3>
 <p>电子元器件的接线已经完成，并拍下了灯板点亮的状态。17:46 起继续核对主控与灯板接线，18:08 加入舵机进行调试。到 18:55 的记录时，SG90 仍无法正常驱动，机械花的开合联动还没有跑通。</p>
 <p>我们查阅资料后，怀疑问题与灯板和舵机同时运行有关。但“ESP32-S2 Mini 不能同时驱动两者”目前只是排查中的猜测，尚未通过对照测试证实，也不能据此判定主控能力不足。</p>
+<p class="thought"><b>当时的想法</b>看到第一颗灯亮起来的时候，我还挺开心的。可盯着旁边舵机上的白色小轴看了半天，它一点反应也没有。那一刻真希望它哪怕只动一下。</p>
 <h3>Bug 与修改记录</h3>
 <div class="table-wrap"><table><thead><tr><th>遇到的问题</th><th>已采取的行动</th><th>当前状态</th></tr></thead><tbody>
 <tr><td>9318 打印机排满</td><td>转到 K8 寻找打印机会</td><td>已调整打印安排</td></tr>
